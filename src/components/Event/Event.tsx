@@ -14,7 +14,7 @@ export const Event = () => {
   return (
     <div className={styles.event}>
       <div className={styles.block}>
-        <div className={styles.title}>МЕПРОПРИЯТИЯ</div>
+        <div className={styles.title}>МЕРОПРИЯТИЯ</div>
         <div className={styles.description}>Какие события я провожу</div>
         <div className={styles.content}>
           <motion.div
@@ -35,7 +35,7 @@ export const Event = () => {
             }}
             className={styles.item}
           >
-            <div className={styles.icon}>
+            <div className={styles.iconBox}>
               <img
                 src={'/svg/rings.svg'}
                 width={35}
@@ -72,7 +72,7 @@ export const Event = () => {
             }}
             className={styles.item}
           >
-            <div className={styles.icon}>
+            <div className={styles.iconBox}>
               <img src={'/svg/bag.svg'} width={30} height={30} alt="Bag" className={styles.icon} />
             </div>
             <div className={styles.text}>
@@ -103,7 +103,7 @@ export const Event = () => {
             }}
             className={styles.item}
           >
-            <div className={styles.icon}>
+            <div className={styles.iconBox}>
               <img
                 src={'/svg/cake.svg'}
                 width={35}
@@ -140,7 +140,7 @@ export const Event = () => {
             }}
             className={styles.item}
           >
-            <div className={styles.icon}>
+            <div className={styles.iconBox}>
               <img
                 src={'/svg/dummy.svg'}
                 width={32}
@@ -176,7 +176,7 @@ export const Event = () => {
             }}
             className={styles.item}
           >
-            <div className={styles.icon}>
+            <div className={styles.iconBox}>
               <img
                 src={'/svg/student.svg'}
                 width={40}
