@@ -47,20 +47,18 @@ export const Accordion = ({ items }: { items: Item[] }) => {
           key={idx}
           className={styles.item}
         >
-          {/* {idx !== 0 && <div className={styles.divider} />} */}
-          <div
+          <button
+            type="button"
             className={styles.header}
             onClick={() => setOpenIndex(openIndex === idx ? null : idx)}
-            tabIndex={0}
-            role="button"
             aria-expanded={openIndex === idx}
             aria-controls={`content-${idx}`}
           >
-            <div className={styles.iconBox}>
+            <span className={styles.iconBox}>
               <PlusIcon open={openIndex === idx} />
-            </div>
-            <div className={styles.titleBox}>{title}</div>
-          </div>
+            </span>
+            <span className={styles.titleBox}>{title}</span>
+          </button>
           <AnimatePresence initial={false}>
             {openIndex === idx && (
               <motion.div

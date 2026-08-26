@@ -1,4 +1,4 @@
-import './App.css';
+import { MotionConfig } from 'motion/react';
 import { Hero } from './components/Hero/Hero';
 import { About } from './components/About/About';
 import { Info } from './components/Info/Info';
@@ -14,17 +14,19 @@ function App() {
   useFixedVh();
 
   return (
-    <div>
-      <Hero />
-      <About />
-      <Info />
-      <Scream />
-      <History />
-      <Event />
-      <Preparation />
-      <Feedback />
-      <Contacts />
-    </div>
+    <MotionConfig reducedMotion="user">
+      <div>
+        <Hero />
+        <About />
+        <Info />
+        <Scream />
+        <History />
+        <Event />
+        <Preparation />
+        <Feedback />
+        <Contacts />
+      </div>
+    </MotionConfig>
   );
 }
 

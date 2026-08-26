@@ -70,13 +70,6 @@
   opacity: 0.6;
 }
 
-.divider {
-  width: 100%;
-  height: 1px;
-  background: var(--text-dg);
-  margin: 0 0 0 0;
-}
-
 .header {
   display: flex;
   align-items: center;
@@ -85,6 +78,21 @@
   min-height: 66px;
   transition: background 0.15s;
   padding: 0;
+
+  /* сброс дефолтных стилей <button> */
+  margin: 0;
+  background: none;
+  border: none;
+  color: inherit;
+  font: inherit;
+  text-align: left;
+  -webkit-tap-highlight-color: transparent;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-g);
+    outline-offset: -2px;
+    border-radius: 20px;
+  }
 
   @media (width < 430px) {
     min-height: 55px;
@@ -105,6 +113,7 @@
 }
 
 .titleBox {
+  display: block;
   flex: 1 1 0%;
   font-size: 12px;
   font-weight: 700;
@@ -128,39 +137,3 @@
   letter-spacing: 0.01em;
   text-transform: uppercase;
 }
-
-// /* Адаптив */
-// @media (max-width: 990px) {
-//   .iconBox {
-//     width: 10vw;
-//     min-width: 48px;
-//     max-width: 66px;
-//     height: 10vw;
-//     min-height: 48px;
-//     max-height: 66px;
-//   }
-//   .titleBox {
-//     font-size: 16px;
-//     padding-left: 16px;
-//   }
-//   .content {
-//     font-size: 15px;
-//     padding: 20px 0 20px 10vw;
-//   }
-// }
-// @media (max-width: 480px) {
-//   .iconBox {
-//     width: 66px;
-//     min-width: 40px;
-//     height: 66px;
-//     min-height: 40px;
-//   }
-//   .titleBox {
-//     font-size: 14px;
-//     padding-left: 12px;
-//   }
-//   .content {
-//     font-size: 14px;
-//     padding: 16px 0 16px 66px;
-//   }
-// }

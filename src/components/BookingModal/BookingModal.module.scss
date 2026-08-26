@@ -25,6 +25,12 @@
 .modal {
   position: relative;
 
+  /* Диалог получает фокус программно при открытии — рамка тут не нужна */
+  &:focus {
+    outline: none;
+  }
+
+
   width: min(100%, 460px);
   max-height: calc(100vh - 40px);
   max-height: calc(100lvh - 40px);

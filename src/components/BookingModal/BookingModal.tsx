@@ -30,6 +30,9 @@ const INITIAL_VALUES: BookingFormValues = {
   telegram: '',
 };
 
+const FOCUSABLE_SELECTOR =
+  'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
+
 const NAME_REGEX = /^[а-яёa-z\s-]+$/i;
 const TELEGRAM_REGEX = /^[a-z][a-z0-9_]{4,31}$/i;
 
@@ -68,7 +71,8 @@ const validateForm = (values: BookingFormValues): BookingFormErrors => {
 export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
   const titleId = useId();
 
-  const nameInputRef = useRef<HTMLInputElement | null>(null);
+  const modalRef = useRef<HTMLDivElement | null>(null);
+  const previouslyFocusedRef = useRef<HTMLElement | null>(null);
 
   const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
@@ -97,6 +101,52 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
   useEffect(() => {
     setPortalRoot(document.body);
   }, []);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    const handleKeyDown = (event: KeyboardEvent) => {
+      if (event.key === 'Escape') {
+        onClose();
+        return;
+      }
+
+      if (event.key !== 'Tab') return;
+
+      const focusable = modalRef.current?.querySelectorAll<HTMLElement>(FOCUSABLE_SELECTOR);
+      if (!focusable || focusable.length === 0) return;
+
+      const first = focusable[0];
+      const last = focusable[focusable.length - 1];
+
+      // Замыкаем Tab по кругу, чтобы фокус не ушёл на страницу под оверлеем
+      if (event.shiftKey && document.activeElement === first) {
+        event.preventDefault();
+        last.focus();
+      } else if (!event.shiftKey && document.activeElement === last) {
+        event.preventDefault();
+        first.focus();
+      }
+    };
+
+    document.addEventListener('keydown', handleKeyDown);
+
+    return () => document.removeEventListener('keydown', handleKeyDown);
+  }, [isOpen, onClose]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+
+    previouslyFocusedRef.current = document.activeElement as HTMLElement | null;
+
+    // Ждём, пока AnimatePresence смонтирует диалог
+    const frame = window.requestAnimationFrame(() => modalRef.current?.focus());
+
+    return () => {
+      window.cancelAnimationFrame(frame);
+      previouslyFocusedRef.current?.focus();
+    };
+  }, [isOpen]);
 
   useEffect(() => {
     if (isOpen) {
@@ -217,10 +267,12 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
           onMouseDown={onClose}
         >
           <motion.div
+            ref={modalRef}
             className={styles.modal}
             role="dialog"
             aria-modal="true"
             aria-labelledby={titleId}
+            tabIndex={-1}
             initial={{ opacity: 0, y: 24, scale: 0.96 }}
             animate={{ opacity: 1, y: 0, scale: 1 }}
             exit={{ opacity: 0, y: 18, scale: 0.96 }}
@@ -268,7 +320,6 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                     <span className={styles.label}>Имя *</span>
 
                     <input
-                      ref={nameInputRef}
                       className={styles.input}
                       type="text"
                       name="name"
