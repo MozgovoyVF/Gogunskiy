@@ -74,7 +74,6 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
   const modalRef = useRef<HTMLDivElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
 
-  const [portalRoot, setPortalRoot] = useState<HTMLElement | null>(null);
   const [isSubmitting, setIsSubmitting] = useState(false);
   const [submitError, setSubmitError] = useState<string | null>(null);
 
@@ -82,25 +81,15 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
   const [errors, setErrors] = useState<BookingFormErrors>({});
   const [isSuccessfullySubmitted, setIsSuccessfullySubmitted] = useState(false);
 
-  const [isMounted, setIsMounted] = useState(false);
-
-  // ✅ Отдельный стейт для блокировки скролла —
-  // держим true, пока exit-анимация не завершится
+  // Отдельный стейт, а не просто isOpen: держим блокировку скролла
+  // до конца exit-анимации, иначе страница дёргается под закрывающейся модалкой.
   const [isBodyLocked, setIsBodyLocked] = useState(false);
 
-  useEffect(() => {
-    if (isOpen) {
-      setIsMounted(true);
-      setIsBodyLocked(true); // ✅ Лочим при открытии
-    }
-  }, [isOpen]);
+  if (isOpen && !isBodyLocked) {
+    setIsBodyLocked(true);
+  }
 
-  // ✅ Блокируем скролл по isBodyLocked, а НЕ по isOpen
   useLockBodyScroll(isBodyLocked);
-
-  useEffect(() => {
-    setPortalRoot(document.body);
-  }, []);
 
   useEffect(() => {
     if (!isOpen) return;
@@ -148,19 +137,13 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
     };
   }, [isOpen]);
 
-  useEffect(() => {
-    if (isOpen) {
-      return;
-    }
-
-    setErrors({});
-    setIsSuccessfullySubmitted(false);
-  }, [isOpen]);
-
   const handleExitComplete = () => {
-    // ✅ Разблокируем скролл ТОЛЬКО после завершения exit-анимации
+    // Разблокируем скролл и сбрасываем форму только после exit-анимации,
+    // чтобы экран успеха не мигнул формой на прощание.
     setIsBodyLocked(false);
-    setIsMounted(false);
+    setErrors({});
+    setSubmitError(null);
+    setIsSuccessfullySubmitted(false);
   };
 
   const updateField = <TField extends keyof BookingFormValues>(
@@ -242,10 +225,6 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
       setIsSubmitting(false);
     }
   };
-
-  if (!portalRoot) {
-    return null;
-  }
 
   return createPortal(
     <AnimatePresence onExitComplete={handleExitComplete}>
@@ -401,6 +380,6 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
         </motion.div>
       )}
     </AnimatePresence>,
-    portalRoot
+    document.body
   );
 };
