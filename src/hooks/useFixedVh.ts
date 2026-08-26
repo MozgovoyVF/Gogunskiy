@@ -23,14 +23,20 @@ export function useFixedVh() {
       }
     };
 
-    window.addEventListener('resize', onResize);
+    let orientationTimeout: number | undefined;
+
     // orientationchange — для старых WebView
-    window.addEventListener('orientationchange', () => {
-      setTimeout(setVh, 150);
-    });
+    const onOrientationChange = () => {
+      orientationTimeout = window.setTimeout(setVh, 150);
+    };
+
+    window.addEventListener('resize', onResize);
+    window.addEventListener('orientationchange', onOrientationChange);
 
     return () => {
       window.removeEventListener('resize', onResize);
+      window.removeEventListener('orientationchange', onOrientationChange);
+      window.clearTimeout(orientationTimeout);
     };
   }, []);
 }

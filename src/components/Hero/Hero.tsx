@@ -1,16 +1,11 @@
-import { lazy, Suspense, useState } from 'react';
 import styles from './Hero.module.scss';
 import { motion } from 'motion/react';
 
-const BookingModal = lazy(() =>
-  import('../BookingModal/BookingModal').then((module) => ({
-    default: module.BookingModal,
-  }))
-);
+type HeroProps = {
+  onBookingClick: () => void;
+};
 
-export const Hero = () => {
-  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
-
+export const Hero = ({ onBookingClick }: HeroProps) => {
   return (
     <div className={styles.hero}>
       <div className={styles.header}>
@@ -63,7 +58,7 @@ export const Hero = () => {
           </motion.div>
         </div>
 
-        <button className={styles.button} type="button" onClick={() => setIsBookingModalOpen(true)}>
+        <button className={styles.button} type="button" onClick={onBookingClick}>
           <motion.span
             animate={{ scale: [1, 1.13, 1] }}
             transition={{
@@ -80,10 +75,6 @@ export const Hero = () => {
           <img src={'/svg/arrow.svg'} alt="arrow" className={styles.arrow} />
         </button>
       </div>
-
-      <Suspense fallback={null}>
-        <BookingModal isOpen={isBookingModalOpen} onClose={() => setIsBookingModalOpen(false)} />
-      </Suspense>
     </div>
   );
 };

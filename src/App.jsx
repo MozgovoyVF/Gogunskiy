@@ -1,3 +1,4 @@
+import { lazy, Suspense, useCallback, useState } from 'react';
 import { MotionConfig } from 'motion/react';
 import { Hero } from './components/Hero/Hero';
 import { About } from './components/About/About';
@@ -10,22 +11,46 @@ import { Feedback } from './components/Feedback/Feedback';
 import { Contacts } from './components/Contacts/Contacts';
 import { useFixedVh } from './hooks/useFixedVh';
 
+const BookingModal = lazy(() =>
+  import('./components/BookingModal/BookingModal').then((module) => ({
+    default: module.BookingModal,
+  }))
+);
+
 function App() {
   useFixedVh();
+
+  const [isBookingOpen, setIsBookingOpen] = useState(false);
+  // Модалку монтируем только после первого клика, но потом уже не размонтируем —
+  // иначе AnimatePresence не успевает проиграть анимацию закрытия.
+  const [isBookingMounted, setIsBookingMounted] = useState(false);
+
+  const openBooking = useCallback(() => {
+    setIsBookingMounted(true);
+    setIsBookingOpen(true);
+  }, []);
+
+  const closeBooking = useCallback(() => setIsBookingOpen(false), []);
 
   return (
     <MotionConfig reducedMotion="user">
       <div>
-        <Hero />
+        <Hero onBookingClick={openBooking} />
         <About />
         <Info />
         <Scream />
         <History />
-        <Event />
+        <Event onBookingClick={openBooking} />
         <Preparation />
         <Feedback />
         <Contacts />
       </div>
+
+      {isBookingMounted && (
+        <Suspense fallback={null}>
+          <BookingModal isOpen={isBookingOpen} onClose={closeBooking} />
+        </Suspense>
+      )}
     </MotionConfig>
   );
 }

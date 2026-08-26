@@ -1,16 +1,11 @@
 import { motion } from 'motion/react';
 import styles from './Event.module.scss';
-import { lazy, Suspense, useState } from 'react';
 
-const BookingModal = lazy(() =>
-  import('../BookingModal/BookingModal').then((module) => ({
-    default: module.BookingModal,
-  }))
-);
+type EventProps = {
+  onBookingClick: () => void;
+};
 
-export const Event = () => {
-  const [isBookingModalOpen, setIsBookingModalOpen] = useState(false);
-
+export const Event = ({ onBookingClick }: EventProps) => {
   return (
     <div className={styles.event}>
       <div className={styles.block}>
@@ -195,7 +190,7 @@ export const Event = () => {
           </motion.div>
         </div>
       </div>
-      <button className={styles.button} type="button" onClick={() => setIsBookingModalOpen(true)}>
+      <button className={styles.button} type="button" onClick={onBookingClick}>
         <motion.span
           whileInView={{ scale: [1, 1.13, 1] }}
           transition={{
@@ -211,9 +206,6 @@ export const Event = () => {
         </motion.span>
         <img src={'/svg/arrow.svg'} alt="arrow" className={styles.arrow} />
       </button>
-      <Suspense fallback={null}>
-        <BookingModal isOpen={isBookingModalOpen} onClose={() => setIsBookingModalOpen(false)} />
-      </Suspense>
       <div className={styles.photo}>
         <picture>
           <source srcSet="/images/event.avif" type="image/avif" />
