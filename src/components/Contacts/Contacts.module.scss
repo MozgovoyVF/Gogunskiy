@@ -32,20 +32,6 @@
         Затемнение снизу,
         чтобы нижний текст и кнопка читались лучше.
       */
-      // linear-gradient(
-      //   to bottom,
-      //   rgba(0, 0, 0, 0.25) 0%,
-      //   rgba(0, 0, 0, 0) 25%,
-      //   rgba(0, 0, 0, 0) 55%,
-      //   rgba(0, 0, 0, 0.85) 100%
-      // ),
-      // linear-gradient(
-      //   to top,
-      //   rgba(0, 0, 0, 0.25) 0%,
-      //   rgba(0, 0, 0, 0) 55%,
-      //   rgba(0, 0, 0, 0) 85%,
-      //   rgba(0, 0, 0, 0.85) 100%
-      // ),
       /*
         Затемнение слева и справа.
       */
@@ -96,7 +82,6 @@
     height: calc(var(--vh, 1vh) * 92);
     max-height: calc(var(--vh, 1vh) * 92);
     max-width: none;
-    // transform: scale(1.3);
     aspect-ratio: 900 / 1350;
     filter: brightness(0.8);
     object-fit: contain;

@@ -38,16 +38,6 @@
         // прозрачная область шире
         rgba(0, 0, 0, 0.85) 100%
       ),
-      // linear-gradient(
-      //   to right,
-      //   rgba(0, 0, 0, 0.85) 0%,
-      //   rgba(0, 0, 0, 0.1) 12%,
-      //   // затемнение ещё ближе к краю
-      //   rgba(0, 0, 0, 0) 32%,
-      //   rgba(0, 0, 0, 0) 68%,
-      //   rgba(0, 0, 0, 0.1) 88%,
-      //   rgba(0, 0, 0, 0.85) 100%
-      // ),
       radial-gradient(
         ellipse at center,
         rgba(0, 0, 0, 0) 65%,
@@ -133,8 +123,6 @@
     display: block;
 
     width: auto;
-    // height: 92svh;
-    // max-height: 92%;
     height: calc(var(--vh, 1vh) * 92);
     max-height: calc(var(--vh, 1vh) * 92);
     max-width: none;
