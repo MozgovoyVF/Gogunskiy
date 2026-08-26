@@ -3,6 +3,9 @@
   --text-g: #efd171;
   --text-dg: #cdbb84;
 
+  /* Тонкая рамка контейнера на широких экранах (>1126px) */
+  --border: rgba(255, 255, 255, 0.08);
+
   --font-main: 'Playfair', 'Playfair Fallback', Georgia, 'Times New Roman', serif;
   --font-accent: 'Shell', 'Shell Fallback', Arial, sans-serif;
 }

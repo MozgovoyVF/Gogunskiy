@@ -7,7 +7,10 @@ import { useLockBodyScroll } from '../../../hooks/useLockBodyScroll';
 
 type Slide = {
   id: number | string;
+  /** Фолбэк для браузеров без поддержки avif/webp. */
   src: string;
+  avif?: string;
+  webp?: string;
   alt?: string;
 };
 
@@ -62,7 +65,8 @@ export const Slider: React.FC<SliderProps> = ({ slides }) => {
     setFullscreen(true);
 
     const img = new Image();
-    img.src = slides[idx].src; // предзагрузка, не блокируем
+    // предзагрузка, не блокируем; avif — то, что реально увидит большинство браузеров
+    img.src = slides[idx].avif ?? slides[idx].src;
   }, [slides]);
 
   const closeFullscreen = useCallback(() => {
@@ -131,14 +135,19 @@ export const Slider: React.FC<SliderProps> = ({ slides }) => {
                   role="button"
                   aria-label={slide.alt || ''}
                 >
-                  <img
-                    src={slide.src}
-                    alt={slide.alt || ''}
-                    loading="lazy"
-                    decoding="async"
-                    className={styles.slideImg}
-                    draggable={false}
-                  />
+                  <picture>
+                    {slide.avif && <source srcSet={slide.avif} type="image/avif" />}
+                    {slide.webp && <source srcSet={slide.webp} type="image/webp" />}
+
+                    <img
+                      src={slide.src}
+                      alt={slide.alt || ''}
+                      loading="lazy"
+                      decoding="async"
+                      className={styles.slideImg}
+                      draggable={false}
+                    />
+                  </picture>
                 </div>
               )}
             </SwiperSlide>
@@ -171,13 +180,18 @@ export const Slider: React.FC<SliderProps> = ({ slides }) => {
           >
             {slides.map((slide) => (
               <SwiperSlide key={slide.id} className={styles.fullscreenSlide}>
-                <img
-                  src={slide.src}
-                  alt={slide.alt || ''}
-                  decoding="async"
-                  className={styles.fullscreenImg}
-                  draggable={false}
-                />
+                <picture className={styles.fullscreenPicture}>
+                  {slide.avif && <source srcSet={slide.avif} type="image/avif" />}
+                  {slide.webp && <source srcSet={slide.webp} type="image/webp" />}
+
+                  <img
+                    src={slide.src}
+                    alt={slide.alt || ''}
+                    decoding="async"
+                    className={styles.fullscreenImg}
+                    draggable={false}
+                  />
+                </picture>
               </SwiperSlide>
             ))}
           </Swiper>

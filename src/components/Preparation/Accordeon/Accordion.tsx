@@ -1,5 +1,5 @@
 import { ReactNode, useState } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
+import { motion, AnimatePresence } from 'motion/react';
 import styles from './Accordion.module.scss';
 
 interface Item {

@@ -1,33 +1,19 @@
 import styles from './Feedback.module.scss';
 import { Slider } from './Slider/Slider';
 
-const slides = [
-  {
-    id: 1,
-    src: '/images/feedback/feedback1.avif',
-    alt: 'Отзыв 1',
-  },
-  {
-    id: 2,
-    src: '/images/feedback/feedback2.avif',
-    alt: 'Отзыв 2',
-  },
-  {
-    id: 3,
-    src: '/images/feedback/feedback3.avif',
-    alt: 'Отзыв 3',
-  },
-  {
-    id: 4,
-    src: '/images/feedback/feedback4.avif',
-    alt: 'Отзыв 4',
-  },
-  {
-    id: 5,
-    src: '/images/feedback/feedback3.avif',
-    alt: 'Отзыв 5',
-  },
-];
+/*
+  Номера файлов скриншотов отзывов в /public/images/feedback.
+  Третий отзыв намеренно показывается дважды — пятого скриншота пока нет.
+*/
+const FEEDBACK_FILE_NUMBERS = [1, 2, 3, 4, 3];
+
+const slides = FEEDBACK_FILE_NUMBERS.map((fileNumber, index) => ({
+  id: index + 1,
+  avif: `/images/feedback/feedback${fileNumber}.avif`,
+  webp: `/images/feedback/feedback${fileNumber}.webp`,
+  src: `/images/feedback/feedback${fileNumber}.PNG`,
+  alt: `Отзыв ${index + 1}`,
+}));
 
 export const Feedback = () => {
   return (
