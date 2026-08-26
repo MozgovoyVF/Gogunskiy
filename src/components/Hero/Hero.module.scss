@@ -1,0 +1,261 @@
+.hero {
+  position: relative;
+  overflow: hidden;
+  isolation: isolate;
+  display: flex;
+  flex-direction: column;
+  justify-content: space-between;
+
+  width: 100%;
+  height: calc(var(--vh, 1vh) * 100);
+
+  background: radial-gradient(
+    circle at center,
+    rgb(143, 83, 37) 0%,
+    rgb(84, 49, 22) 40%,
+    rgb(0, 0, 0) 70%
+  );
+
+  /*
+    Этот слой лежит поверх фото,
+    но под текстом и кнопкой.
+  */
+  &::before {
+    content: '';
+    position: absolute;
+    inset: 0;
+    z-index: 2;
+    pointer-events: none;
+
+    background:
+      linear-gradient(
+        to bottom,
+        rgba(0, 0, 0, 0.22) 0%,
+        rgba(0, 0, 0, 0) 28%,
+        rgba(0, 0, 0, 0) 75%,
+        // затемнение чуть позже начинается
+        rgba(0, 0, 0, 0.8) 80%,
+        // прозрачная область шире
+        rgba(0, 0, 0, 0.85) 100%
+      ),
+      // linear-gradient(
+      //   to right,
+      //   rgba(0, 0, 0, 0.85) 0%,
+      //   rgba(0, 0, 0, 0.1) 12%,
+      //   // затемнение ещё ближе к краю
+      //   rgba(0, 0, 0, 0) 32%,
+      //   rgba(0, 0, 0, 0) 68%,
+      //   rgba(0, 0, 0, 0.1) 88%,
+      //   rgba(0, 0, 0, 0.85) 100%
+      // ),
+      radial-gradient(
+        ellipse at center,
+        rgba(0, 0, 0, 0) 65%,
+        // центр прозрачный шире
+        rgba(0, 0, 0, 0.15) 80%,
+        // мягче и ближе к краям
+        rgba(0, 0, 0, 0.85) 100%
+      );
+  }
+}
+
+.header {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+
+  padding: 0 15px;
+
+  .name {
+    margin-top: 15px;
+    font-size: 40px;
+    line-height: 1;
+    color: var(--text);
+    font-family: var(--font-accent);
+  }
+
+  .secondName {
+    margin-bottom: 10px;
+    font-size: 44px;
+    font-weight: 700;
+    letter-spacing: 5%;
+    line-height: 1;
+    color: var(--text-g);
+  }
+
+  .regals {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+
+    .regal {
+      font-size: 12px;
+      font-family: Arial;
+      font-weight: 100;
+      opacity: 0.8;
+      text-transform: uppercase;
+      color: var(--text);
+    }
+
+    .regalCircle {
+      width: 10px;
+      height: 10px;
+      border-radius: 50%;
+      background-color: var(--text-dg);
+    }
+  }
+}
+
+.photo {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+
+  display: flex;
+  align-items: flex-end;
+  justify-content: center;
+
+  pointer-events: none;
+
+  picture {
+    display: flex;
+    justify-content: center;
+    align-items: flex-end;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+
+  img {
+    display: block;
+
+    width: auto;
+    // height: 92svh;
+    // max-height: 92%;
+    height: calc(var(--vh, 1vh) * 92);
+    max-height: calc(var(--vh, 1vh) * 92);
+    max-width: none;
+    transform: scale(0.8) translateY(-10%);
+    aspect-ratio: 900 / 1350;
+
+    object-fit: contain;
+    object-position: bottom center;
+  }
+}
+
+.bottom {
+  position: relative;
+  z-index: 3;
+
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  gap: 5px;
+
+  padding: 0 15px 25px;
+
+  .info {
+    text-align: center;
+  }
+
+  .infoTop {
+    font-size: 32px;
+    line-height: 1.1;
+    color: var(--text-dg);
+  }
+
+  .infoBottom {
+    font-size: 32px;
+    line-height: 1.1;
+    color: var(--text);
+  }
+
+  .button {
+    position: relative;
+
+    display: flex;
+    align-items: center;
+    justify-content: center;
+
+    width: 100%;
+    max-width: 500px;
+    margin-top: 10px;
+    padding: 20px 45px 20px 15px;
+
+    isolation: isolate;
+    overflow: hidden;
+
+    border: 1px solid rgba(255, 255, 255, 0.24);
+
+    background: linear-gradient(
+      135deg,
+      rgba(255, 235, 210, 0.11) 0%,
+      rgba(255, 255, 255, 0.035) 46%,
+      rgba(112, 65, 34, 0.09) 100%
+    );
+
+    backdrop-filter: blur(4px) saturate(115%);
+    -webkit-backdrop-filter: blur(4px) saturate(115%);
+
+    box-shadow:
+      0 22px 55px rgba(0, 0, 0, 0.22),
+      inset 0 1px 0 rgba(255, 255, 255, 0.16),
+      inset 0 -1px 0 rgba(0, 0, 0, 0.1);
+
+    border-radius: 20px;
+
+    .buttonText {
+      display: inline-block;
+      color: var(--text-dg);
+      font-size: 16px;
+      text-transform: uppercase;
+      font-family: var(--font-main);
+      will-change: transform;
+    }
+
+    .arrow {
+      position: absolute;
+      right: 20px;
+      width: 24px;
+      height: 24px;
+      color: var(--text-dg);
+    }
+  }
+}
+
+/* Мягкий диагональный блик */
+.button::before {
+  content: '';
+  position: absolute;
+  z-index: -1;
+  inset: 0;
+  pointer-events: none;
+
+  background: linear-gradient(
+    125deg,
+    rgba(255, 255, 255, 0.16) 0%,
+    rgba(255, 255, 255, 0.055) 18%,
+    transparent 42%
+  );
+
+  opacity: 0.65;
+}
+
+/* Тонкий световой акцент сверху */
+.button::after {
+  content: '';
+  position: absolute;
+  top: -1px;
+  left: 12%;
+  width: 42%;
+  height: 2px;
+  pointer-events: none;
+
+  background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.5), transparent);
+
+  filter: blur(0.5px);
+  opacity: 0.6;
+}

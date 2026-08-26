@@ -1,0 +1,71 @@
+:root {
+  --text: #fff;
+  --text-g: #efd171;
+  --text-dg: #cdbb84;
+
+  --font-main: 'Playfair', 'Playfair Fallback', Georgia, 'Times New Roman', serif;
+  --font-accent: 'Shell', 'Shell Fallback', Arial, sans-serif;
+}
+
+@font-face {
+  font-family: 'Playfair';
+  src: url('/fonts/PlayfairDisplay.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: 'Shell';
+  src: url('/fonts/SnellRoundhandPro-Medium.woff2') format('woff2');
+  font-weight: 400;
+  font-style: normal;
+  font-display: optional;
+}
+
+@font-face {
+  font-family: 'Playfair Fallback';
+  src: local('Georgia');
+  size-adjust: 98%;
+  ascent-override: 88%;
+  descent-override: 22%;
+  line-gap-override: 0%;
+}
+
+@font-face {
+  font-family: 'Shell Fallback';
+  src: local('Arial');
+  size-adjust: 105%;
+  ascent-override: 90%;
+  descent-override: 20%;
+  line-gap-override: 0%;
+}
+
+html {
+  -webkit-font-smoothing: antialiased;
+  text-rendering: optimizeLegibility;
+  background-color: black;
+}
+
+body {
+  margin: 0;
+  font-family: var(--font-main);
+  color: var(--text);
+  background-color: black;
+}
+
+#root {
+  width: 1126px;
+  max-width: 100%;
+  margin: 0 auto;
+  text-align: center;
+  border-inline: 1px solid var(--border);
+  min-height: 100svh;
+  display: flex;
+  flex-direction: column;
+  box-sizing: border-box;
+}
+
+/* * {
+  box-sizing: border-box;
+} */
