@@ -1,0 +1,77 @@
+.footer {
+  width: 100%;
+
+  /*
+    Глобальный `* { box-sizing: border-box }` в index.css закомментирован,
+    поэтому у блока с width: 100% паддинги обязаны быть внутри — иначе
+    футер шире контейнера и на странице появляется горизонтальный скролл.
+  */
+  box-sizing: border-box;
+
+  padding: 34px 20px 28px;
+
+  color: rgba(255, 255, 255, 0.55);
+  background: #000;
+
+  border-top: 1px solid var(--border);
+
+  font-size: 13px;
+  line-height: 1.55;
+  text-align: center;
+}
+
+.inner {
+  max-width: 760px;
+  margin: 0 auto;
+
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.entity {
+  margin: 0;
+  color: rgba(255, 255, 255, 0.72);
+}
+
+.contact,
+.policy,
+.note {
+  margin: 0;
+}
+
+.link {
+  color: var(--text-dg);
+
+  text-underline-offset: 0.2em;
+  text-decoration-color: rgba(205, 187, 132, 0.4);
+
+  transition: color 180ms ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--text-g);
+    text-decoration-color: currentColor;
+  }
+
+  &:focus-visible {
+    outline: 2px solid var(--text-g);
+    outline-offset: 3px;
+  }
+}
+
+.note {
+  margin-top: 6px;
+
+  color: rgba(255, 255, 255, 0.42);
+
+  font-size: 12px;
+  line-height: 1.5;
+}
+
+@media (max-width: 480px) {
+  .footer {
+    padding: 28px 16px 24px;
+    font-size: 12.5px;
+  }
+}

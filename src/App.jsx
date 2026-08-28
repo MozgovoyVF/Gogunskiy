@@ -9,6 +9,7 @@ import { Event } from './components/Event/Event';
 import { Preparation } from './components/Preparation/Preparation';
 import { Feedback } from './components/Feedback/Feedback';
 import { Contacts } from './components/Contacts/Contacts';
+import { Footer } from './components/Footer/Footer';
 import { useFixedVh } from './hooks/useFixedVh';
 
 const BookingModal = lazy(() =>
@@ -44,6 +45,7 @@ function App() {
         <Preparation />
         <Feedback />
         <Contacts />
+        <Footer />
       </div>
 
       {isBookingMounted && (

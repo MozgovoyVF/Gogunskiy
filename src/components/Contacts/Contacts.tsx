@@ -32,7 +32,7 @@ export const Contacts = () => {
             target="_blank"
             rel="noopener noreferrer"
           >
-            ЗАПРЕЩЕННАЯ СЕТЬ
+            ЗАПРЕЩЕННАЯ СЕТЬ *
           </motion.a>
           <motion.a
             initial={{

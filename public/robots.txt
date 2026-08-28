@@ -1,4 +1,4 @@
 User-agent: *
 Allow: /
 
-# Sitemap: добавить абсолютный URL, когда будет известен боевой домен
+Sitemap: https://gogunskiy.ru/sitemap.xml

@@ -291,6 +291,76 @@
   }
 }
 
+/* Согласие на обработку ПДн — обязательный, НЕ предотмеченный чекбокс. */
+.consent {
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+
+  /* Ширина бокса + gap: по ней выравниваем ссылку и текст ошибки под подписью. */
+  --consent-indent: 30px;
+}
+
+.consentRow {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+}
+
+.consentInput {
+  flex-shrink: 0;
+
+  width: 20px;
+  height: 20px;
+  margin: 1px 0 0;
+
+  accent-color: var(--text-g);
+
+  cursor: pointer;
+
+  &:focus-visible {
+    outline: 2px solid var(--text-g);
+    outline-offset: 3px;
+  }
+
+  &[aria-invalid='true'] {
+    outline: 2px solid rgba(255, 105, 105, 0.95);
+    outline-offset: 2px;
+  }
+}
+
+.consentLabel {
+  color: rgba(255, 255, 255, 0.78);
+
+  font-size: 14px;
+  line-height: 1.35;
+
+  cursor: pointer;
+}
+
+.consentLink {
+  align-self: flex-start;
+  margin-left: var(--consent-indent);
+
+  color: var(--text-dg);
+
+  font-size: 13px;
+  line-height: 1.3;
+
+  text-underline-offset: 0.2em;
+
+  transition: color 180ms ease;
+
+  &:hover,
+  &:focus-visible {
+    color: var(--text-g);
+  }
+}
+
+.consent .error {
+  margin-left: var(--consent-indent);
+}
+
 @media (max-width: 480px) {
   .overlay {
     align-items: flex-end;

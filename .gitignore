@@ -23,3 +23,6 @@ dist-ssr
 *.sln
 *.sw?
 .continue
+
+# Claude Code skills (ставятся через npx skills, восстанавливаются из skills-lock.json)
+.claude/skills/

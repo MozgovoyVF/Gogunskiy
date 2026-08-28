@@ -4,6 +4,7 @@ import { IMaskInput } from 'react-imask';
 import { AnimatePresence, motion } from 'motion/react';
 import styles from './BookingModal.module.scss';
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll';
+import { CONSENT_TEXT, CONSENT_URL, CONSENT_VERSION } from '../../constants/legal';
 
 type BookingModalProps = {
   isOpen: boolean;
@@ -14,6 +15,7 @@ type BookingFormValues = {
   name: string;
   phone: string;
   telegram: string;
+  consent: boolean;
 };
 
 type BookingFormErrors = Partial<Record<keyof BookingFormValues, string>>;
@@ -22,12 +24,17 @@ type BookingPayload = {
   name: string;
   phone: string;
   telegram: string | null;
+  /** Факт согласия на обработку ПДн — вместе с редакцией и текстом, под которым его дали. */
+  consent: true;
+  consentVersion: string;
+  consentText: string;
 };
 
 const INITIAL_VALUES: BookingFormValues = {
   name: '',
   phone: '',
   telegram: '',
+  consent: false,
 };
 
 const FOCUSABLE_SELECTOR =
@@ -65,11 +72,16 @@ const validateForm = (values: BookingFormValues): BookingFormErrors => {
     errors.telegram = 'Логин должен начинаться с буквы и содержать 5–32 символа';
   }
 
+  if (!values.consent) {
+    errors.consent = 'Без согласия на обработку данных мы не сможем принять заявку';
+  }
+
   return errors;
 };
 
 export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
   const titleId = useId();
+  const consentId = useId();
 
   const modalRef = useRef<HTMLDivElement | null>(null);
   const previouslyFocusedRef = useRef<HTMLElement | null>(null);
@@ -171,6 +183,10 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
     updateField('telegram', event.target.value);
   };
 
+  const handleConsentChange = (event: ChangeEvent<HTMLInputElement>) => {
+    updateField('consent', event.target.checked);
+  };
+
   const handleTelegramBlur = () => {
     const telegram = values.telegram.trim();
 
@@ -196,6 +212,9 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
       name: values.name.trim(),
       phone: `+${values.phone.replace(/\D/g, '')}`,
       telegram: values.telegram.trim() ? normalizeTelegram(values.telegram) : null,
+      consent: true,
+      consentVersion: CONSENT_VERSION,
+      consentText: CONSENT_TEXT,
     };
 
     try {
@@ -368,6 +387,44 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                       </span>
                     )}
                   </label>
+                  <div className={styles.consent}>
+                    <div className={styles.consentRow}>
+                      <input
+                        id={consentId}
+                        className={styles.consentInput}
+                        type="checkbox"
+                        name="consent"
+                        checked={values.consent}
+                        aria-invalid={Boolean(errors.consent)}
+                        aria-describedby={errors.consent ? 'consent-error' : undefined}
+                        onChange={handleConsentChange}
+                      />
+
+                      {/*
+                        Ссылка намеренно вынесена из <label>: клик по вложенному <a>
+                        браузер трактует ещё и как активацию label и переключает чекбокс.
+                      */}
+                      <label className={styles.consentLabel} htmlFor={consentId}>
+                        Я даю согласие на обработку персональных данных
+                      </label>
+                    </div>
+
+                    <a
+                      className={styles.consentLink}
+                      href={CONSENT_URL}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                    >
+                      Политика обработки персональных данных
+                    </a>
+
+                    {errors.consent && (
+                      <span id="consent-error" className={styles.error}>
+                        {errors.consent}
+                      </span>
+                    )}
+                  </div>
+
                   {submitError && <div className={styles.submitError}>{submitError}</div>}
                   <button className={styles.submitButton} type="submit" disabled={isSubmitting}>
                     {isSubmitting ? 'Отправляем...' : 'Отправить'}
