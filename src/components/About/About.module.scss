@@ -1,34 +1,17 @@
 @use '../../styles/glass';
+@use '../../styles/section';
+@use '../../styles/ui';
 
 .about {
-  position: relative;
-  overflow: hidden;
+  @include section.base;
 
-  display: flex;
-  flex-direction: column;
   min-height: calc(var(--vh, 1vh) * 80);
-  width: 100%;
 
-  background: radial-gradient(
-    circle at center,
-    rgb(143, 83, 37) 0%,
-    rgb(143, 83, 37) 55%,
-    // Центр коричневого шире
-    rgb(84, 49, 22) 72%,
-    // Коричневый идёт дальше
-    rgb(0, 0, 0) 90% // Чёрный ещё ближе к краям
-  );
+  // Центр коричневого шире, чёрный ближе к краям, чем у остальных секций
+  @include section.backdrop($core-stop: 55%, $mid-stop: 72%, $edge-stop: 90%);
 
-  /*
-    Этот слой лежит поверх фото,
-    но под текстом и кнопкой.
-  */
   &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
+    @include section.overlay;
 
     background:
       linear-gradient(
@@ -59,34 +42,12 @@
 }
 
 .photo {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-
-  pointer-events: none;
-
-  picture {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-  }
+  @include section.photo-layer(flex-end);
 
   img {
-    display: block;
+    @include section.photo-size;
 
-    width: auto;
-    height: calc(var(--vh, 1vh) * 92);
-    max-height: calc(var(--vh, 1vh) * 92);
-    max-width: none;
     padding-left: 40%;
-    aspect-ratio: 900 / 1350;
 
     object-fit: contain;
     object-position: bottom center;
@@ -132,6 +93,7 @@
   overflow: hidden;
 
   @include glass.card;
+  @include glass.decorations;
 
   .top {
     display: grid;
@@ -147,19 +109,11 @@
       overflow: hidden;
 
       @include glass.card;
+      @include glass.decorations;
+
       font-size: 16px;
       line-height: 1;
       color: var(--text);
-
-      /* Мягкий диагональный блик */
-      &::before {
-        @include glass.sheen;
-      }
-
-      /* Тонкий световой акцент сверху */
-      &::after {
-        @include glass.top-accent;
-      }
 
       @media (width < 350px) {
         font-size: 14px;
@@ -203,34 +157,16 @@
       transform: rotate(-10deg);
 
       &::before {
-        content: url('/svg/line1.svg');
-        position: absolute;
-        width: 100%;
-        height: 15px;
-        bottom: -3px;
-        left: -20px;
-        transform: scale(0.5) rotate(8deg);
-
-        @media (width > 420px) {
-          left: -10px;
-          transform: scale(0.7) rotate(8deg);
-        }
-
-        @media (width > 500px) {
-          left: 10px;
-          transform: scale(0.8) rotate(8deg);
-        }
+        @include ui.script-underline(
+          $bottom: -3px,
+          $left: -20px,
+          $scale: 0.5,
+          $left-420: -10px,
+          $scale-420: 0.7,
+          $left-500: 10px,
+          $scale-500: 0.8
+        );
       }
     }
   }
-}
-
-/* Мягкий диагональный блик */
-.content::before {
-  @include glass.sheen;
-}
-
-/* Тонкий световой акцент сверху */
-.content::after {
-  @include glass.top-accent;
 }

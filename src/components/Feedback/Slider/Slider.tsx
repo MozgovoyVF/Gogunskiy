@@ -3,6 +3,7 @@ import { Swiper, SwiperSlide } from 'swiper/react';
 import type { Swiper as SwiperType } from 'swiper';
 import 'swiper/css';
 import styles from './Slider.module.scss';
+import { Picture } from '../../ui/Picture';
 import { useLockBodyScroll } from '../../../hooks/useLockBodyScroll';
 
 type Slide = {
@@ -17,6 +18,8 @@ type Slide = {
 type SliderProps = {
   slides: Slide[];
 };
+
+const MIN_LOOP_SLIDES = 5;
 
 const ArrowIcon: React.FC<{ direction: 'left' | 'right' }> = ({ direction }) => (
   <svg
@@ -44,7 +47,6 @@ export const Slider: React.FC<SliderProps> = ({ slides }) => {
   const fullscreenSwiperRef = useRef<SwiperType | null>(null);
   const mainSwiperRef = useRef<SwiperType | null>(null);
 
-  const MIN_LOOP_SLIDES = 5;
   const canLoop = slides.length >= 3;
 
   const loopSlides = React.useMemo(() => {
@@ -135,19 +137,15 @@ export const Slider: React.FC<SliderProps> = ({ slides }) => {
                   role="button"
                   aria-label={slide.alt || ''}
                 >
-                  <picture>
-                    {slide.avif && <source srcSet={slide.avif} type="image/avif" />}
-                    {slide.webp && <source srcSet={slide.webp} type="image/webp" />}
-
-                    <img
-                      src={slide.src}
-                      alt={slide.alt || ''}
-                      loading="lazy"
-                      decoding="async"
-                      className={styles.slideImg}
-                      draggable={false}
-                    />
-                  </picture>
+                  <Picture
+                    src={slide.src}
+                    avif={slide.avif}
+                    webp={slide.webp}
+                    alt={slide.alt || ''}
+                    loading="lazy"
+                    className={styles.slideImg}
+                    draggable={false}
+                  />
                 </div>
               )}
             </SwiperSlide>
@@ -180,18 +178,15 @@ export const Slider: React.FC<SliderProps> = ({ slides }) => {
           >
             {slides.map((slide) => (
               <SwiperSlide key={slide.id} className={styles.fullscreenSlide}>
-                <picture className={styles.fullscreenPicture}>
-                  {slide.avif && <source srcSet={slide.avif} type="image/avif" />}
-                  {slide.webp && <source srcSet={slide.webp} type="image/webp" />}
-
-                  <img
-                    src={slide.src}
-                    alt={slide.alt || ''}
-                    decoding="async"
-                    className={styles.fullscreenImg}
-                    draggable={false}
-                  />
-                </picture>
+                <Picture
+                  src={slide.src}
+                  avif={slide.avif}
+                  webp={slide.webp}
+                  alt={slide.alt || ''}
+                  className={styles.fullscreenImg}
+                  pictureClassName={styles.fullscreenPicture}
+                  draggable={false}
+                />
               </SwiperSlide>
             ))}
           </Swiper>

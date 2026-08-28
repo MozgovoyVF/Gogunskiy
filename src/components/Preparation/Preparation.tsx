@@ -1,4 +1,5 @@
 import { Accordion } from './Accordeon/Accordion';
+import { SectionPhoto } from '../ui/SectionPhoto';
 import styles from './Preparation.module.scss';
 
 const items = [
@@ -67,21 +68,7 @@ export const Preparation = () => {
 
         <Accordion items={items} />
       </div>
-      <div className={styles.photo}>
-        <picture>
-          <source srcSet="/images/preparation.avif" type="image/avif" />
-          <source srcSet="/images/preparation.webp" type="image/webp" />
-
-          <img
-            src="/images/preparation.PNG"
-            width={900}
-            height={1350}
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-      </div>
+      <SectionPhoto className={styles.photo} src="/images/preparation.PNG" />
     </div>
   );
 };

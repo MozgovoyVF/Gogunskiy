@@ -1,4 +1,5 @@
 import styles from './Feedback.module.scss';
+import { SectionPhoto } from '../ui/SectionPhoto';
 import { Slider } from './Slider/Slider';
 
 /*
@@ -25,21 +26,7 @@ export const Feedback = () => {
 
       <Slider slides={slides} />
 
-      <div className={styles.photo}>
-        <picture>
-          <source srcSet="/images/feedback.avif" type="image/avif" />
-          <source srcSet="/images/feedback.webp" type="image/webp" />
-
-          <img
-            src="/images/feedback.png"
-            width={900}
-            height={1350}
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-      </div>
+      <SectionPhoto className={styles.photo} src="/images/feedback.png" />
     </div>
   );
 };

@@ -1,33 +1,17 @@
-@use '../../styles/glass';
+@use '../../styles/section';
 
 .hero {
-  position: relative;
-  overflow: hidden;
+  @include section.base;
+
   isolation: isolate;
-  display: flex;
-  flex-direction: column;
   justify-content: space-between;
 
-  width: 100%;
   height: calc(var(--vh, 1vh) * 100);
 
-  background: radial-gradient(
-    circle at center,
-    rgb(143, 83, 37) 0%,
-    rgb(84, 49, 22) 40%,
-    rgb(0, 0, 0) 70%
-  );
+  @include section.backdrop($mid-stop: 40%, $edge-stop: 70%);
 
-  /*
-    Этот слой лежит поверх фото,
-    но под текстом и кнопкой.
-  */
   &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
+    @include section.overlay;
 
     background:
       linear-gradient(
@@ -102,34 +86,12 @@
 }
 
 .photo {
-  position: absolute;
-  inset: 0;
-  z-index: 1;
-
-  display: flex;
-  align-items: flex-end;
-  justify-content: center;
-
-  pointer-events: none;
-
-  picture {
-    display: flex;
-    justify-content: center;
-    align-items: flex-end;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-  }
+  @include section.photo-layer(flex-end);
 
   img {
-    display: block;
+    @include section.photo-size;
 
-    width: auto;
-    height: calc(var(--vh, 1vh) * 92);
-    max-height: calc(var(--vh, 1vh) * 92);
-    max-width: none;
     transform: scale(0.8) translateY(-10%);
-    aspect-ratio: 900 / 1350;
 
     object-fit: contain;
     object-position: bottom center;
@@ -163,48 +125,9 @@
     color: var(--text);
   }
 
+  /* Остальное — в ui/CtaButton. */
   .button {
-    position: relative;
-
-    display: flex;
-    align-items: center;
-    justify-content: center;
-
     width: 100%;
-    max-width: 500px;
     margin-top: 10px;
-    padding: 20px 45px 20px 15px;
-
-    isolation: isolate;
-    overflow: hidden;
-
-    @include glass.card;
-
-    .buttonText {
-      display: inline-block;
-      color: var(--text-dg);
-      font-size: 16px;
-      text-transform: uppercase;
-      font-family: var(--font-main);
-      will-change: transform;
-    }
-
-    .arrow {
-      position: absolute;
-      right: 20px;
-      width: 24px;
-      height: 24px;
-      color: var(--text-dg);
-    }
   }
-}
-
-/* Мягкий диагональный блик */
-.button::before {
-  @include glass.sheen;
-}
-
-/* Тонкий световой акцент сверху */
-.button::after {
-  @include glass.top-accent;
 }

@@ -1,0 +1,31 @@
+@use '../../styles/glass';
+@use '../../styles/ui';
+
+/*
+  Кнопка «Забронировать видеосозвон». Секции добавляют своим классом только
+  ширину и отступы — всё остальное общее.
+*/
+.button {
+  position: relative;
+
+  display: flex;
+  align-items: center;
+  justify-content: center;
+
+  max-width: 500px;
+  padding: 20px 45px 20px 15px;
+
+  isolation: isolate;
+  overflow: hidden;
+
+  @include glass.card;
+  @include glass.decorations;
+
+  .buttonText {
+    @include ui.cta-text;
+  }
+
+  .arrow {
+    @include ui.cta-arrow;
+  }
+}

@@ -1,0 +1,76 @@
+/*
+  Мелкие визуальные примитивы, повторяющиеся между секциями:
+  типографика заголовков, кнопка-призыв и рукописное подчёркивание.
+*/
+
+/* Колонка с текстом секции (Event, Preparation, Feedback, Contacts). */
+@mixin content-block($justify: flex-start, $padding: 15px) {
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  justify-content: $justify;
+  gap: 10px;
+  z-index: 3;
+  padding: $padding;
+}
+
+/* Заголовок секции. */
+@mixin section-title {
+  z-index: 3;
+  color: var(--text-dg);
+  font-size: 20px;
+  text-transform: uppercase;
+  text-align: left;
+  margin-bottom: 10px;
+  font-weight: 700;
+}
+
+/* Подзаголовок секции. */
+@mixin section-description {
+  font-size: 18px;
+  font-family: var(--font-accent);
+  font-weight: 700;
+}
+
+/* Текст кнопки-призыва. */
+@mixin cta-text {
+  display: inline-block;
+  color: var(--text-dg);
+  font-size: 16px;
+  text-transform: uppercase;
+  font-family: var(--font-main);
+  will-change: transform;
+}
+
+/* Стрелка, прижатая к правому краю кнопки. */
+@mixin cta-arrow {
+  position: absolute;
+  right: 20px;
+  width: 24px;
+  height: 24px;
+  color: var(--text-dg);
+}
+
+/*
+  Рукописное подчёркивание под слоганом (/svg/line1.svg).
+  Ставится в ::before слогана; смещение и масштаб подбираются по месту.
+*/
+@mixin script-underline($bottom, $left, $scale, $left-420, $scale-420, $left-500, $scale-500) {
+  content: url('/svg/line1.svg');
+  position: absolute;
+  width: 100%;
+  height: 15px;
+  bottom: $bottom;
+  left: $left;
+  transform: scale($scale) rotate(8deg);
+
+  @media (width > 420px) {
+    left: $left-420;
+    transform: scale($scale-420) rotate(8deg);
+  }
+
+  @media (width > 500px) {
+    left: $left-500;
+    transform: scale($scale-500) rotate(8deg);
+  }
+}

@@ -1,5 +1,16 @@
 import { motion } from 'motion/react';
+import { fadeReveal, shakeReveal } from '../../animations/presets';
+import { SectionPhoto } from '../ui/SectionPhoto';
 import styles from './About.module.scss';
+
+/** Цифры о себе — появляются по очереди с шагом 0.5с. */
+const STATS = [
+  { value: '8+', label: 'ЛЕТ ОПЫТА' },
+  { value: '200+', label: 'СЧАСТЛИВЫХ СОБЫТИЙ' },
+  { value: '100%', label: 'ОТДАЧИ И ЭНЕРГИИ' },
+].map((stat, index) => ({ ...stat, reveal: shakeReveal(1 + index * 0.5) }));
+
+const PHOTO_REVEAL = fadeReveal({ duration: 3, amount: 0.6 });
 
 export const About = () => {
   return (
@@ -10,45 +21,11 @@ export const About = () => {
       </div>
       <div className={styles.content}>
         <div className={styles.top}>
-          <motion.div
-            initial={{ x: 0 }}
-            whileInView={{ x: [0, -5, 5, -3, 3, -2, 2, 0] }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: 0.6,
-              ease: 'easeInOut',
-              delay: 1,
-            }}
-            className={styles.exp}
-          >
-            8+ <br /> ЛЕТ ОПЫТА
-          </motion.div>
-          <motion.div
-            initial={{ x: 0 }}
-            whileInView={{ x: [0, -5, 5, -3, 3, -2, 2, 0] }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: 0.6,
-              ease: 'easeInOut',
-              delay: 1.5,
-            }}
-            className={styles.exp}
-          >
-            200+ <br /> СЧАСТЛИВЫХ СОБЫТИЙ
-          </motion.div>
-          <motion.div
-            initial={{ x: 0 }}
-            whileInView={{ x: [0, -5, 5, -3, 3, -2, 2, 0] }}
-            viewport={{ once: true, amount: 0.2 }}
-            transition={{
-              duration: 0.6,
-              ease: 'easeInOut',
-              delay: 2,
-            }}
-            className={styles.exp}
-          >
-            100% <br /> ОТДАЧИ И ЭНЕРГИИ
-          </motion.div>
+          {STATS.map(({ value, label, reveal }) => (
+            <motion.div key={label} {...reveal} className={styles.exp}>
+              {value} <br /> {label}
+            </motion.div>
+          ))}
         </div>
         <div className={styles.line}></div>
         <div className={styles.bot}>
@@ -60,27 +37,7 @@ export const About = () => {
         </div>
       </div>
 
-      <motion.div
-        initial={{ opacity: 0 }}
-        whileInView={{ opacity: 1 }}
-        viewport={{ once: true, amount: 0.6 }}
-        transition={{ duration: 3, ease: 'easeOut' }}
-        className={styles.photo}
-      >
-        <picture>
-          <source srcSet="/images/about.avif" type="image/avif" />
-          <source srcSet="/images/about.webp" type="image/webp" />
-
-          <img
-            src="/images/about.png"
-            width={900}
-            height={1350}
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-      </motion.div>
+      <SectionPhoto className={styles.photo} src="/images/about.png" reveal={PHOTO_REVEAL} />
     </div>
   );
 };

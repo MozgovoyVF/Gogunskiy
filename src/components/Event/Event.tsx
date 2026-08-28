@@ -1,5 +1,55 @@
 import { motion } from 'motion/react';
+import { blurReveal } from '../../animations/presets';
+import { CtaButton } from '../ui/CtaButton';
+import { SectionPhoto } from '../ui/SectionPhoto';
 import styles from './Event.module.scss';
+
+/** Карточки мероприятий: въезжают по очереди, попеременно слева и справа. */
+const EVENT_ITEMS = [
+  {
+    icon: '/svg/rings.svg',
+    iconSize: 35,
+    iconAlt: 'Rings',
+    title: 'Свадьбы',
+    description:
+      'ТЕПЛАЯ ИСТОРИЯ ДВУХ ЛЮДЕЙ - БЕЗ ШАБЛОННЫХ КОНКУРСОВ И ЗАЕЗЖЕННЫХ СЦЕНАРИЕВ. ТОЛЬКО ВЫ, ВАШИ ГОСТИ И НАСТОЯЩИЕ ЭМОЦИИ',
+  },
+  {
+    icon: '/svg/bag.svg',
+    iconSize: 30,
+    iconAlt: 'Bag',
+    title: 'Корпоративы',
+    description:
+      'РАБОТАЮ С КОМПАНИЯМИ, ЧЬИ ИМЕНА ЗНАЮТ ВСЕ. УМЕЮ СОБРАТЬ ЗАЛ И ЗАРЯДИТЬ КОМАНДУ - НЕВАЖНО, 30 ЧЕЛОВЕК ИЛИ 300',
+  },
+  {
+    icon: '/svg/cake.svg',
+    iconSize: 35,
+    iconAlt: 'Cake',
+    title: 'Юбилеи',
+    description:
+      'ПРАЗДНИК С ХАРАКТЕРОМ ИМЕНИННИКА. КАЖДАЯ ДЕТАЛЬ - ПРО ЧЕЛОВЕКА, КОТОРОМУ СЕГОДНЯ ПОСВЯЩЕН ЭТОТ ВЕЧЕР',
+  },
+  {
+    icon: '/svg/dummy.svg',
+    iconSize: 32,
+    iconAlt: 'Dummy',
+    title: 'Гендер - Пати',
+    description:
+      'ЯРКОЕ И ТРОГАТЕЛЬНОЕ РАСКРЫТИЕ ГЛАВНОЙ ИНТРИГИ. МОМЕНТ, КОТОРЫЙ ЗАПОМНЯТ ВСЕ ГОСТИ',
+  },
+  {
+    icon: '/svg/student.svg',
+    iconSize: 40,
+    iconAlt: 'Student',
+    title: 'Выпускные (ВУЗы)',
+    description:
+      'ФИНАЛ ВАЖНОЙ ГЛАВЫ. ДЕЛАЯ ТАК, ЧТОБЫ ЭТОТ ВЕЧЕР СТАЛ ОДНИМ ИЗ САМЫХ ЯРКИХ ВОСПОМИНАНИЙ СТУДЕНЧЕСКИХ ЛЕТ',
+  },
+].map((item, index) => ({
+  ...item,
+  reveal: blurReveal({ from: index % 2 === 0 ? -300 : 300, delay: index * 0.5 }),
+}));
 
 type EventProps = {
   onBookingClick: () => void;
@@ -12,215 +62,34 @@ export const Event = ({ onBookingClick }: EventProps) => {
         <div className={styles.title}>МЕРОПРИЯТИЯ</div>
         <div className={styles.description}>Какие события я провожу</div>
         <div className={styles.content}>
-          <motion.div
-            initial={{
-              x: -300,
-              opacity: 0,
-              filter: 'blur(16px)',
-            }}
-            whileInView={{
-              x: 0,
-              opacity: 1,
-              filter: 'blur(0px)',
-            }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 1.4,
-              ease: 'easeOut',
-            }}
-            className={styles.item}
-          >
-            <div className={styles.iconBox}>
-              <img
-                src={'/svg/rings.svg'}
-                width={35}
-                height={35}
-                alt="Rings"
-                className={styles.icon}
-              />
-            </div>
-            <div className={styles.text}>
-              <div className={styles.subTitle}>Свадьбы</div>
-              <div className={styles.subDescription}>
-                ТЕПЛАЯ ИСТОРИЯ ДВУХ ЛЮДЕЙ - БЕЗ ШАБЛОННЫХ КОНКУРСОВ И ЗАЕЗЖЕННЫХ СЦЕНАРИЕВ. ТОЛЬКО
-                ВЫ, ВАШИ ГОСТИ И НАСТОЯЩИЕ ЭМОЦИИ
+          {EVENT_ITEMS.map(({ icon, iconSize, iconAlt, title, description, reveal }) => (
+            <motion.div key={title} {...reveal} className={styles.item}>
+              <div className={styles.iconBox}>
+                <img
+                  src={icon}
+                  width={iconSize}
+                  height={iconSize}
+                  alt={iconAlt}
+                  className={styles.icon}
+                />
               </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{
-              x: 300,
-              opacity: 0,
-              filter: 'blur(16px)',
-            }}
-            whileInView={{
-              x: 0,
-              opacity: 1,
-              filter: 'blur(0px)',
-            }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 1.4,
-              ease: 'easeOut',
-              delay: 0.5,
-            }}
-            className={styles.item}
-          >
-            <div className={styles.iconBox}>
-              <img src={'/svg/bag.svg'} width={30} height={30} alt="Bag" className={styles.icon} />
-            </div>
-            <div className={styles.text}>
-              <div className={styles.subTitle}>Корпоративы</div>
-              <div className={styles.subDescription}>
-                РАБОТАЮ С КОМПАНИЯМИ, ЧЬИ ИМЕНА ЗНАЮТ ВСЕ. УМЕЮ СОБРАТЬ ЗАЛ И ЗАРЯДИТЬ КОМАНДУ -
-                НЕВАЖНО, 30 ЧЕЛОВЕК ИЛИ 300
+              <div className={styles.text}>
+                <div className={styles.subTitle}>{title}</div>
+                <div className={styles.subDescription}>{description}</div>
               </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{
-              x: -300,
-              opacity: 0,
-              filter: 'blur(16px)',
-            }}
-            whileInView={{
-              x: 0,
-              opacity: 1,
-              filter: 'blur(0px)',
-            }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 1.4,
-              ease: 'easeOut',
-              delay: 1,
-            }}
-            className={styles.item}
-          >
-            <div className={styles.iconBox}>
-              <img
-                src={'/svg/cake.svg'}
-                width={35}
-                height={35}
-                alt="Cake"
-                className={styles.icon}
-              />
-            </div>
-            <div className={styles.text}>
-              <div className={styles.subTitle}>Юбилеи</div>
-              <div className={styles.subDescription}>
-                ПРАЗДНИК С ХАРАКТЕРОМ ИМЕНИННИКА. КАЖДАЯ ДЕТАЛЬ - ПРО ЧЕЛОВЕКА, КОТОРОМУ СЕГОДНЯ
-                ПОСВЯЩЕН ЭТОТ ВЕЧЕР
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{
-              x: 300,
-              opacity: 0,
-              filter: 'blur(16px)',
-            }}
-            whileInView={{
-              x: 0,
-              opacity: 1,
-              filter: 'blur(0px)',
-            }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 1.4,
-              ease: 'easeOut',
-              delay: 1.5,
-            }}
-            className={styles.item}
-          >
-            <div className={styles.iconBox}>
-              <img
-                src={'/svg/dummy.svg'}
-                width={32}
-                height={32}
-                alt="Dummy"
-                className={styles.icon}
-              />
-            </div>
-            <div className={styles.text}>
-              <div className={styles.subTitle}>Гендер - Пати</div>
-              <div className={styles.subDescription}>
-                ЯРКОЕ И ТРОГАТЕЛЬНОЕ РАСКРЫТИЕ ГЛАВНОЙ ИНТРИГИ. МОМЕНТ, КОТОРЫЙ ЗАПОМНЯТ ВСЕ ГОСТИ
-              </div>
-            </div>
-          </motion.div>
-
-          <motion.div
-            initial={{
-              x: -300,
-              opacity: 0,
-              filter: 'blur(16px)',
-            }}
-            whileInView={{
-              x: 0,
-              opacity: 1,
-              filter: 'blur(0px)',
-            }}
-            viewport={{ once: true }}
-            transition={{
-              duration: 1.4,
-              ease: 'easeOut',
-              delay: 2,
-            }}
-            className={styles.item}
-          >
-            <div className={styles.iconBox}>
-              <img
-                src={'/svg/student.svg'}
-                width={40}
-                height={40}
-                alt="Student"
-                className={styles.icon}
-              />
-            </div>
-            <div className={styles.text}>
-              <div className={styles.subTitle}>Выпускные (ВУЗы)</div>
-              <div className={styles.subDescription}>
-                ФИНАЛ ВАЖНОЙ ГЛАВЫ. ДЕЛАЯ ТАК, ЧТОБЫ ЭТОТ ВЕЧЕР СТАЛ ОДНИМ ИЗ САМЫХ ЯРКИХ
-                ВОСПОМИНАНИЙ СТУДЕНЧЕСКИХ ЛЕТ
-              </div>
-            </div>
-          </motion.div>
+            </motion.div>
+          ))}
         </div>
       </div>
-      <button className={styles.button} type="button" onClick={onBookingClick}>
-        <motion.span
-          whileInView={{ scale: [1, 1.13, 1] }}
-          transition={{
-            duration: 0.8,
-            repeat: Infinity,
-            repeatDelay: 1.5,
-            ease: 'easeInOut',
-            delay: 2,
-          }}
-          className={styles.buttonText}
-        >
-          Забронировать видеосозвон
-        </motion.span>
-        <img src={'/svg/arrow.svg'} alt="arrow" className={styles.arrow} />
-      </button>
-      <div className={styles.photo}>
-        <picture>
-          <source srcSet="/images/event.avif" type="image/avif" />
-          <source srcSet="/images/event.webp" type="image/webp" />
 
-          <img
-            src="/images/event.png"
-            width={900}
-            height={1350}
-            alt=""
-            loading="lazy"
-            decoding="async"
-          />
-        </picture>
-      </div>
+      <CtaButton
+        label="Забронировать видеосозвон"
+        onClick={onBookingClick}
+        className={styles.button}
+        pulseOn="view"
+      />
+
+      <SectionPhoto className={styles.photo} src="/images/event.png" />
     </div>
   );
 };

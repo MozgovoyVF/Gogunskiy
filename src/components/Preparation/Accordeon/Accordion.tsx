@@ -1,5 +1,6 @@
 import { ReactNode, useState } from 'react';
 import { motion, AnimatePresence } from 'motion/react';
+import { blurReveal } from '../../../animations/presets';
 import styles from './Accordion.module.scss';
 
 interface Item {
@@ -28,23 +29,8 @@ export const Accordion = ({ items }: { items: Item[] }) => {
     <div className={styles.accordion}>
       {items.map(({ title, content }, idx) => (
         <motion.div
-          initial={{
-            y: -100,
-            opacity: 0,
-            filter: 'blur(16px)',
-          }}
-          whileInView={{
-            y: 0,
-            opacity: 1,
-            filter: 'blur(0px)',
-          }}
-          viewport={{ once: true }}
-          transition={{
-            duration: 1.4,
-            ease: 'easeOut',
-            delay: idx * 0.4,
-          }}
           key={idx}
+          {...blurReveal({ axis: 'y', from: -100, delay: idx * 0.4 })}
           className={styles.item}
         >
           <button

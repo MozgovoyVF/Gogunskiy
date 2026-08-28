@@ -101,12 +101,21 @@ dist/assets/index-*.js               423.91 kB │ gzip: 133.34 kB
     │                           #   блок prefers-reduced-motion
     ├── constants/
     │   └── legal.ts            # ЕДИНСТВЕННЫЙ источник юр. реквизитов, см. §12
+    ├── animations/
+    │   └── presets.ts          # пресеты motion-пропов: blurReveal, fadeReveal,
+    │                           #   shakeReveal, slideInOnMount, пульсация CTA
     ├── styles/
-    │   └── _glass.scss         # миксины card / sheen / top-accent (glassmorphism)
+    │   ├── _glass.scss         # миксины card / sheen / top-accent / decorations
+    │   ├── _section.scss       # каркас секции: base, backdrop, overlay,
+    │   │                       #   photo-layer, photo-size
+    │   └── _ui.scss            # content-block, section-title/description,
+    │                           #   cta-text/arrow, script-underline
     ├── hooks/
     │   ├── useFixedVh.ts       # стабильная --vh для мобильных браузеров
     │   └── useLockBodyScroll.ts# блокировка скролла под оверлеями
     └── components/
+        ├── ui/                 # общие примитивы без собственной папки:
+        │                       #   Picture, SectionPhoto, CtaButton (+ .module.scss)
         ├── Hero/               # 1-й экран, имя, слоган, CTA (onBookingClick)
         ├── About/              # «ОБО МНЕ», карточка статистики (8+ / 200+ / 100%)
         ├── Info/               # «Профессионально пою и играю на гитаре»
@@ -120,10 +129,13 @@ dist/assets/index-*.js               423.91 kB │ gzip: 133.34 kB
         ├── Contacts/           # 3 кнопки-ссылки
         ├── Footer/             # юр. подвал: реквизиты, политика, сноска про Meta
         └── BookingModal/       # форма бронирования (lazy, портал в document.body)
+            └── FormField.tsx   # подпись + контрол + сообщение об ошибке
 ```
 
 **Конвенция файлов:** один компонент = папка `ComponentName/` с
-`ComponentName.tsx` + `ComponentName.module.scss`. Экспорт — **именованный**
+`ComponentName.tsx` + `ComponentName.module.scss`. Исключение — `components/ui/`:
+общие примитивы лежат там плоскими файлами (свой `.module.scss` есть только
+у `CtaButton`). Экспорт — **именованный**
 (`export const Hero = () => …`), не default. Исключение: `App.jsx` — default export.
 
 Обратите внимание на опечатку в имени директории: `Preparation/Accordeon/` (не `Accordion`),
@@ -258,7 +270,7 @@ Event `100`, Preparation `100`, Feedback `80`, Contacts `90`.
 
 ### 6.5 «Стеклянная» карточка (glassmorphism)
 
-Живёт в `src/styles/_glass.scss` — три миксина, подключаются через
+Живёт в `src/styles/_glass.scss` — четыре миксина, подключаются через
 `@use '../../styles/glass';` (глубина `../` считается от файла):
 
 | Миксин | Куда ставится | Что делает |
@@ -266,6 +278,7 @@ Event `100`, Preparation `100`, Feedback `80`, Contacts `90`.
 | `glass.card` | сам блок | border, диагональный `linear-gradient`, `backdrop-filter: blur(4px) saturate(115%)`, тройной `box-shadow`, `border-radius: 20px` |
 | `glass.sheen` | `&::before` | мягкий диагональный блик (`z-index: -1`, `opacity: .65`) |
 | `glass.top-accent` | `&::after` | тонкая световая полоса сверху (`top: -1px; left: 12%; width: 42%; height: 2px`) |
+| `glass.decorations` | сам блок | сразу оба псевдоэлемента: `&::before { sheen }` + `&::after { top-accent }` |
 
 ```scss
 .card {
@@ -274,9 +287,7 @@ Event `100`, Preparation `100`, Feedback `80`, Contacts `90`.
   overflow: hidden;
 
   @include glass.card;
-
-  &::before { @include glass.sheen; }
-  &::after  { @include glass.top-accent; }
+  @include glass.decorations;
 }
 ```
 
@@ -284,25 +295,29 @@ Event `100`, Preparation `100`, Feedback `80`, Contacts `90`.
 не только стеклянным блокам и задаются по месту. `isolation` при этом обязателен:
 `glass.sheen` использует `z-index: -1`.
 
-Всего в проекте 10 стеклянных блоков: `Hero .button`, `About .content` и `.exp`,
-`Info .block`, `Scream .block`, `History .block`, `Event .item` и `.button`,
-`Contacts .button`, `Accordion .item`.
+Всего в проекте 9 стеклянных правил: `CtaButton .button` (одно на `Hero` и `Event`),
+`About .content` и `.exp`, `Info .block`, `Scream .block`, `History .block`,
+`Event .item`, `Contacts .button`, `Accordion .item`.
 
 ### 6.6 Фоновые фотографии
 
-Единый паттерн `<picture>` с прогрессивным форматом:
+Единый паттерн `<picture>` с прогрессивным форматом. Разметку даёт
+`components/ui/SectionPhoto` — секция передаёт только класс слоя и путь
+к растровому фолбэку, пути `.avif`/`.webp` выводятся из него по имени файла:
 
 ```jsx
-<picture>
-  <source srcSet="/images/<name>.avif" type="image/avif" />
-  <source srcSet="/images/<name>.webp" type="image/webp" />
-  <img src="/images/<name>.png" width={900} height={1350} alt=""
-       loading="lazy" decoding="async" />
-</picture>
+<SectionPhoto className={styles.photo} src="/images/<name>.png" />
 ```
 
-Hero — исключение: `loading="eager"`, `fetchPriority="high"` + `<link rel="preload">`
-в `index.html` (LCP-элемент).
+Разворачивается в `<div class={photo}><picture>` с двумя `<source>` и
+`<img width={900} height={1350} alt="" loading="lazy" decoding="async">`.
+Сам `<picture>` собирает `components/ui/Picture` — его же использует слайдер
+отзывов, где `avif`/`webp` необязательны.
+
+Hero — исключение: `<SectionPhoto … priority />` даёт `loading="eager"` и
+`fetchPriority="high"`; плюс `<link rel="preload">` в `index.html` (LCP-элемент).
+About — единственная секция, где слой появляется анимированно: `reveal={PHOTO_REVEAL}`
+переключает обёртку на `motion.div`.
 
 `alt=""` намеренно пустой — фотографии декоративные.
 Все фото объявлены `width={900} height={1350}` (aspect-ratio 900/1350 = 2:3);
@@ -594,6 +609,11 @@ Content-Type: application/json
 ## 9. Анимации — используемые паттерны
 
 Библиотека — `motion/react` во всех компонентах без исключения.
+Наборы пропов не пишутся в разметке руками, а берутся из фабрик
+`src/animations/presets.ts` и раскладываются спредом:
+`<motion.div {...blurReveal({ axis: 'y', from: -100, delay: 0.5 })} />`.
+Значения по умолчанию — самый частый вариант (`axis: 'x'`, `from: 100`,
+`duration: 1.4`, `ease: 'easeOut'`), поэтому вызовы переопределяют одно-два поля.
 
 1. **Въезд с блюром** (основной паттерн секций):
    `initial={{ x|y: ±100…300, opacity: 0, filter: 'blur(16px)' }}` →
@@ -602,7 +622,8 @@ Content-Type: application/json
    Где важен порог — `amount: 0.2 | 0.4 | 0.6`.
 3. **Каскад** — через `delay` (0 / 0.5 / 1 / 1.5 / 2 или `idx * 0.4`). `staggerChildren` не используется.
 4. **Пульсация CTA** — `scale: [1, 1.13, 1]`, `repeat: Infinity`, `repeatDelay: 1.5`, `delay: 2`.
-   В `Hero` — через `animate`, в `Event` — через `whileInView`.
+   Живёт в `ui/CtaButton`; в `Hero` — через `animate` (`pulseOn="mount"`),
+   в `Event` — через `whileInView` (`pulseOn="view"`).
 5. **Дрожание** — `x: [0, -5, 5, -3, 3, -2, 2, 0]`, `duration: 0.6` (плашки `.exp` в About).
 6. **`AnimatePresence`** — модалка (fade + `y`/`scale`, `ease: [0.22, 1, 0.36, 1]`)
    и аккордеон (`height: auto ↔ 0`).
@@ -822,11 +843,17 @@ npm run preview  # визуальная проверка на http://localhost:4
 | Текст любой секции | соответствующий `src/components/*/*.tsx` |
 | FAQ-вопросы | `src/components/Preparation/Preparation.tsx` (массив `items`) |
 | Отзывы (список слайдов) | `src/components/Feedback/Feedback.tsx` (`FEEDBACK_FILE_NUMBERS`) |
-| Контакты, соцсети, телефон | `src/components/Contacts/Contacts.tsx` |
+| Контакты, соцсети, телефон | `src/components/Contacts/Contacts.tsx` (`CONTACT_LINKS`) |
 | Правила валидации формы | `src/components/BookingModal/BookingModal.tsx` (`validateForm`) |
 | Endpoint отправки заявки | `src/components/BookingModal/BookingModal.tsx` (`fetch('/api/booking.php')`) |
 | Цвета, шрифты, глобальный сброс, reduced-motion | `src/index.css` |
 | Стеклянные карточки (общий вид) | `src/styles/_glass.scss` |
+| Каркас секции: фон, затемнение, слой фото | `src/styles/_section.scss` |
+| Заголовки секций, вид CTA-кнопок, подчёркивание слогана | `src/styles/_ui.scss` |
+| Параметры анимаций появления | `src/animations/presets.ts` |
+| Разметка фонового фото и CTA-кнопки | `src/components/ui/` |
+| Список мероприятий | `src/components/Event/Event.tsx` (`EVENT_ITEMS`) |
+| Цифры «8+ / 200+ / 100%» | `src/components/About/About.tsx` (`STATS`) |
 | Порядок секций, стейт модалки | `src/App.jsx` |
 | `<title>`, мета-теги, OG, favicon, preload | `index.html` |
 | Индексация поисковиками | `public/robots.txt`, `public/sitemap.xml` |

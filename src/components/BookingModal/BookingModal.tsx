@@ -4,6 +4,7 @@ import { IMaskInput } from 'react-imask';
 import { AnimatePresence, motion } from 'motion/react';
 import styles from './BookingModal.module.scss';
 import { useLockBodyScroll } from '../../hooks/useLockBodyScroll';
+import { FieldError, FormField } from './FormField';
 import { CONSENT_TEXT, CONSENT_URL, CONSENT_VERSION } from '../../constants/legal';
 
 type BookingModalProps = {
@@ -40,8 +41,22 @@ const INITIAL_VALUES: BookingFormValues = {
 const FOCUSABLE_SELECTOR =
   'a[href], button:not([disabled]), input:not([disabled]), textarea:not([disabled]), [tabindex]:not([tabindex="-1"])';
 
+const NAME_ERROR_ID = 'name-error';
+const PHONE_ERROR_ID = 'phone-error';
+const TELEGRAM_ERROR_ID = 'telegram-error';
+const CONSENT_ERROR_ID = 'consent-error';
+
 const NAME_REGEX = /^[а-яёa-z\s-]+$/i;
 const TELEGRAM_REGEX = /^[a-z][a-z0-9_]{4,31}$/i;
+
+/**
+ * aria-атрибуты контрола с ошибкой — одинаковы у всех полей формы,
+ * поэтому раскладываются в инпут спредом.
+ */
+const fieldAria = (error: string | undefined, errorId: string) => ({
+  'aria-invalid': Boolean(error),
+  'aria-describedby': error ? errorId : undefined,
+});
 
 const normalizeTelegram = (value: string) => {
   return value.trim().replace(/^@/, '');
@@ -314,9 +329,7 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                 </div>
 
                 <form className={styles.form} noValidate onSubmit={handleSubmit}>
-                  <label className={styles.field}>
-                    <span className={styles.label}>Имя *</span>
-
+                  <FormField label="Имя *" error={errors.name} errorId={NAME_ERROR_ID}>
                     <input
                       className={styles.input}
                       type="text"
@@ -324,21 +337,12 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                       placeholder="Ваше имя"
                       value={values.name}
                       autoComplete="name"
-                      aria-invalid={Boolean(errors.name)}
-                      aria-describedby={errors.name ? 'name-error' : undefined}
+                      {...fieldAria(errors.name, NAME_ERROR_ID)}
                       onChange={handleNameChange}
                     />
+                  </FormField>
 
-                    {errors.name && (
-                      <span id="name-error" className={styles.error}>
-                        {errors.name}
-                      </span>
-                    )}
-                  </label>
-
-                  <label className={styles.field}>
-                    <span className={styles.label}>Телефон *</span>
-
+                  <FormField label="Телефон *" error={errors.phone} errorId={PHONE_ERROR_ID}>
                     <IMaskInput
                       className={styles.input}
                       mask="+{7} (000) 000-00-00"
@@ -350,23 +354,14 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                       inputMode="tel"
                       autoComplete="tel"
                       placeholder="+7 (999) 999-99-99"
-                      aria-invalid={Boolean(errors.phone)}
-                      aria-describedby={errors.phone ? 'phone-error' : undefined}
+                      {...fieldAria(errors.phone, PHONE_ERROR_ID)}
                       onAccept={(value) => {
                         updateField('phone', String(value));
                       }}
                     />
+                  </FormField>
 
-                    {errors.phone && (
-                      <span id="phone-error" className={styles.error}>
-                        {errors.phone}
-                      </span>
-                    )}
-                  </label>
-
-                  <label className={styles.field}>
-                    <span className={styles.label}>Telegram</span>
-
+                  <FormField label="Telegram" error={errors.telegram} errorId={TELEGRAM_ERROR_ID}>
                     <input
                       className={styles.input}
                       type="text"
@@ -375,18 +370,11 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                       value={values.telegram}
                       autoComplete="off"
                       spellCheck={false}
-                      aria-invalid={Boolean(errors.telegram)}
-                      aria-describedby={errors.telegram ? 'telegram-error' : undefined}
+                      {...fieldAria(errors.telegram, TELEGRAM_ERROR_ID)}
                       onChange={handleTelegramChange}
                       onBlur={handleTelegramBlur}
                     />
-
-                    {errors.telegram && (
-                      <span id="telegram-error" className={styles.error}>
-                        {errors.telegram}
-                      </span>
-                    )}
-                  </label>
+                  </FormField>
                   <div className={styles.consent}>
                     <div className={styles.consentRow}>
                       <input
@@ -395,8 +383,7 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                         type="checkbox"
                         name="consent"
                         checked={values.consent}
-                        aria-invalid={Boolean(errors.consent)}
-                        aria-describedby={errors.consent ? 'consent-error' : undefined}
+                        {...fieldAria(errors.consent, CONSENT_ERROR_ID)}
                         onChange={handleConsentChange}
                       />
 
@@ -418,11 +405,9 @@ export const BookingModal = ({ isOpen, onClose }: BookingModalProps) => {
                       Политика обработки персональных данных
                     </a>
 
-                    {errors.consent && (
-                      <span id="consent-error" className={styles.error}>
-                        {errors.consent}
-                      </span>
-                    )}
+                    {errors.consent ? (
+                      <FieldError id={CONSENT_ERROR_ID}>{errors.consent}</FieldError>
+                    ) : null}
                   </div>
 
                   {submitError && <div className={styles.submitError}>{submitError}</div>}

@@ -1,0 +1,97 @@
+/*
+  Каркас экранной секции: фоновое фото во всю площадь, затемняющий слой над ним
+  и контент сверху. Повторяется в Hero, About, Info, Scream, History, Event,
+  Preparation, Feedback и Contacts.
+
+  Здесь собрано только то, что совпадает у всех секций. Уникальные градиенты,
+  высоты и трансформации картинки остаются в модулях компонентов.
+*/
+
+/* Палитра фирменного радиального фона. */
+$core: rgb(143, 83, 37);
+$mid: rgb(84, 49, 22);
+$edge: rgb(0, 0, 0);
+
+/* Общая геометрия секции. Высоту секции задают сами. */
+@mixin base {
+  position: relative;
+  overflow: hidden;
+
+  display: flex;
+  flex-direction: column;
+
+  width: 100%;
+}
+
+/*
+  Фирменный радиальный фон.
+  $core-stop задаётся, только если ядро держит плато до этой отметки.
+*/
+@mixin backdrop($mid-stop: 60%, $edge-stop: 80%, $core-stop: null) {
+  @if $core-stop {
+    background: radial-gradient(
+      circle at center,
+      $core 0%,
+      $core $core-stop,
+      $mid $mid-stop,
+      $edge $edge-stop
+    );
+  } @else {
+    background: radial-gradient(circle at center, $core 0%, $mid $mid-stop, $edge $edge-stop);
+  }
+}
+
+/*
+  Слой затемнения: лежит поверх фото, но под текстом и кнопкой.
+  Ставится в ::before секции, сам градиент задаётся по месту.
+*/
+@mixin overlay {
+  content: '';
+  position: absolute;
+  inset: 0;
+  z-index: 2;
+  pointer-events: none;
+}
+
+/*
+  Слой с фоновым фото.
+  $align — к какому краю секции прижата картинка.
+*/
+@mixin photo-layer($align: flex-start, $z-index: 1) {
+  position: absolute;
+  inset: 0;
+  z-index: $z-index;
+
+  display: flex;
+  align-items: $align;
+  justify-content: center;
+
+  pointer-events: none;
+
+  picture {
+    display: flex;
+    justify-content: center;
+    align-items: $align;
+    z-index: 1;
+    width: 100%;
+    height: 100%;
+  }
+}
+
+/*
+  Размеры самой картинки: во всю высоту вьюпорта с сохранением пропорций.
+  object-fit/object-position и трансформации — по месту, они у секций разные.
+*/
+@mixin photo-size($height: 92, $width: auto) {
+  display: block;
+
+  width: $width;
+  max-width: none;
+  aspect-ratio: 900 / 1350;
+
+  /* $height: null — секция растит картинку трансформацией, а не высотой. */
+  @if $height {
+    height: calc(var(--vh, 1vh) * #{$height});
+    max-height: calc(var(--vh, 1vh) * #{$height});
+  }
+}

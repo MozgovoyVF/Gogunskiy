@@ -1,32 +1,15 @@
 @use '../../styles/glass';
+@use '../../styles/section';
 
 .scream {
-  position: relative;
-  overflow: hidden;
+  @include section.base;
 
-  display: flex;
-  flex-direction: column;
-
-  width: 100%;
   min-height: calc(var(--vh, 1vh) * 90);
 
-  background: radial-gradient(
-    circle at center,
-    rgb(143, 83, 37) 0%,
-    rgb(84, 49, 22) 83%,
-    rgb(0, 0, 0) 94%
-  );
+  @include section.backdrop($mid-stop: 83%, $edge-stop: 94%);
 
-  /*
-    Этот слой лежит поверх фото,
-    но под текстом и кнопкой.
-  */
   &::before {
-    content: '';
-    position: absolute;
-    inset: 0;
-    z-index: 2;
-    pointer-events: none;
+    @include section.overlay;
 
     background:
       /*
@@ -60,35 +43,14 @@
 }
 
 .photo {
-  position: absolute;
-  inset: 0;
-  z-index: 2;
-
-  display: flex;
-  align-items: flex-start;
-  justify-content: center;
-
-  pointer-events: none;
-
-  picture {
-    display: flex;
-    justify-content: center;
-    align-items: flex-start;
-    z-index: 1;
-    width: 100%;
-    height: 100%;
-  }
+  /* Фото поднято на уровень затемняющего слоя — так задумано. */
+  @include section.photo-layer($z-index: 2);
 
   img {
-    display: block;
+    @include section.photo-size;
 
-    width: auto;
-    max-height: calc(var(--vh, 1vh) * 92);
-    height: calc(var(--vh, 1vh) * 92);
-    max-width: none;
     padding-left: 30%;
     transform: translateY(-10%);
-    aspect-ratio: 900 / 1350;
 
     object-fit: contain;
     object-position: bottom center;
@@ -113,6 +75,8 @@
   overflow: hidden;
 
   @include glass.card;
+  @include glass.decorations;
+
   padding: 25px 15px;
   width: 45%;
 
@@ -151,14 +115,4 @@
       margin-right: 15px;
     }
   }
-}
-
-/* Мягкий диагональный блик */
-.block::before {
-  @include glass.sheen;
-}
-
-/* Тонкий световой акцент сверху */
-.block::after {
-  @include glass.top-accent;
 }

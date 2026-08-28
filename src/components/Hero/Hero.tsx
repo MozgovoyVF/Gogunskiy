@@ -1,5 +1,11 @@
-import styles from './Hero.module.scss';
 import { motion } from 'motion/react';
+import { slideInOnMount } from '../../animations/presets';
+import { CtaButton } from '../ui/CtaButton';
+import { SectionPhoto } from '../ui/SectionPhoto';
+import styles from './Hero.module.scss';
+
+const INFO_TOP_REVEAL = slideInOnMount({ from: -50, delay: 0.5 });
+const INFO_BOTTOM_REVEAL = slideInOnMount({ from: 50, delay: 1.5 });
 
 type HeroProps = {
   onBookingClick: () => void;
@@ -21,59 +27,23 @@ export const Hero = ({ onBookingClick }: HeroProps) => {
         </div>
       </div>
 
-      <div className={styles.photo}>
-        <picture>
-          <source srcSet="/images/hero.avif" type="image/avif" />
-          <source srcSet="/images/hero.webp" type="image/webp" />
-
-          <img
-            src="/images/hero.png"
-            width={900}
-            height={1350}
-            alt=""
-            loading="eager"
-            fetchPriority="high"
-            decoding="async"
-          />
-        </picture>
-      </div>
+      <SectionPhoto className={styles.photo} src="/images/hero.png" priority />
 
       <div className={styles.bottom}>
         <div className={styles.info}>
-          <motion.div
-            initial={{ opacity: 0, y: -50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: 'easeOut', delay: 0.5 }}
-            className={styles.infoTop}
-          >
+          <motion.div {...INFO_TOP_REVEAL} className={styles.infoTop}>
             События проходят.
           </motion.div>
-          <motion.div
-            initial={{ opacity: 0, y: 50 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 1, ease: 'easeOut', delay: 1.5 }}
-            className={styles.infoBottom}
-          >
+          <motion.div {...INFO_BOTTOM_REVEAL} className={styles.infoBottom}>
             Эмоции остаются.
           </motion.div>
         </div>
 
-        <button className={styles.button} type="button" onClick={onBookingClick}>
-          <motion.span
-            animate={{ scale: [1, 1.13, 1] }}
-            transition={{
-              duration: 0.8,
-              repeat: Infinity,
-              repeatDelay: 1.5, 
-              ease: 'easeInOut',
-              delay: 2
-            }}
-            className={styles.buttonText}
-          >
-            Забронировать видеосозвон
-          </motion.span>
-          <img src={'/svg/arrow.svg'} alt="arrow" className={styles.arrow} />
-        </button>
+        <CtaButton
+          label="Забронировать видеосозвон"
+          onClick={onBookingClick}
+          className={styles.button}
+        />
       </div>
     </div>
   );

@@ -17,17 +17,9 @@
   width: 100%;
 
   @include glass.card;
+  @include glass.decorations;
+
   will-change: opacity, filter, transform;
-}
-
-/* Мягкий диагональный блик */
-.item::before {
-  @include glass.sheen;
-}
-
-/* Тонкий световой акцент сверху */
-.item::after {
-  @include glass.top-accent;
 }
 
 .header {
